@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Para mi amor ❤</title>
+<meta property="og:title" content="Buenos días, amor ☀️">
+<meta property="og:description" content="En este jardín hay un poema escondido para ti 🌹">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { height: 100vh; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+         font-family: 'Cormorant Garamond', Georgia, serif; color: #fff; background: #050210; }
+  .capa { position: fixed; inset: 0; pointer-events: none; }
+  #cielo { background: radial-gradient(ellipse at 50% 110%, #7d2a58, #2b1250 40%, #0b0724 70%, #050210); }
+  #alba { background: linear-gradient(#8ec5f4, #ffc6d9 55%, #ffd9a0); opacity: 0; transition: opacity 3s; }
+  .alba #alba { opacity: 1; }
+  .estrella { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff;
+              animation: titilar 3s ease-in-out infinite alternate; }
+  @keyframes titilar { to { opacity: .15; } }
+  #luna { position: absolute; top: 14%; right: 10%; width: 64px; height: 64px; border-radius: 50%;
+          box-shadow: -14px 8px 0 0 #ffeebd; filter: drop-shadow(0 0 14px #ffeebd); }
+  #pasto { position: absolute; bottom: 0; width: 100%; height: 22%; }
+
+  header { position: fixed; z-index: 3; top: 16px; width: 100%; text-align: center; pointer-events: none; }
+  h1 { font: 400 clamp(2rem, 10vw, 3.2rem) 'Great Vibes', cursive; text-shadow: 0 0 18px #ff5c8a; }
+  #puntos { letter-spacing: 8px; font-size: 1.4rem; }
+
+  .capullo { position: absolute; width: 96px; height: 96px; margin: -48px; }
+  .capullo svg { width: 100%; height: 100%; overflow: visible; }
+  .petalo { transform: rotate(var(--g)) scale(.35, .6); transition: transform 1.2s cubic-bezier(.3, 1.6, .5, 1); opacity: .9; }
+  .abierto .petalo { transform: rotate(calc(var(--g) * 1)) scale(1); }
+  .abierto { filter: drop-shadow(0 0 14px #ff3d6e); z-index: 3; }
+  .pista { animation: llamar 1s ease-in-out infinite alternate; z-index: 3; }
+  @keyframes llamar { from { filter: drop-shadow(0 0 4px #ffd166); } to { filter: drop-shadow(0 0 22px #ffd166); transform: scale(1.2); } }
+
+  #sombra { z-index: 2; transition: opacity 1.5s;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 55%), #ffd9a022 0 55px, #03010ae6 120px, #03010af2 190px); }
+  .alba #sombra { opacity: 0; }
+  #anillo { position: fixed; z-index: 4; width: 80px; height: 80px; margin: -40px; border-radius: 50%; opacity: 0; pointer-events: none;
+            background: conic-gradient(#ffd166 var(--p, 0deg), transparent 0);
+            mask: radial-gradient(transparent 34px, #000 35px); -webkit-mask: radial-gradient(transparent 34px, #000 35px); }
+  #aviso { position: fixed; z-index: 4; bottom: 18px; left: 50%; transform: translateX(-50%); width: max-content;
+           max-width: 92vw; padding: 6px 18px; border: 1px solid #ffffff40; border-radius: 30px; background: #1a0b2ecc;
+           font-size: 1.15rem; text-align: center; pointer-events: none; }
+
+  .modal { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 20px;
+           background: #05021099; opacity: 0; visibility: hidden; transition: .5s; }
+  .modal.visible { opacity: 1; visibility: visible; }
+  .papel { width: min(100%, 380px); max-height: 100%; overflow-y: auto; touch-action: pan-y; text-align: center;
+           padding: 28px 22px; color: #5b0e22; background: linear-gradient(#fffaf0, #f6e7d4); border-radius: 18px;
+           box-shadow: inset 0 0 0 6px #fffaf0, inset 0 0 0 7px #b3122f66, 0 20px 60px #0009;
+           transform: translateY(40px) scale(.9); transition: .5s; }
+  .visible .papel { transform: none; }
+  .papel h2 { font: 400 2.1rem 'Great Vibes', cursive; margin-bottom: 12px; }
+  .papel p { font-size: 1.35rem; line-height: 1.5; margin-bottom: 16px; }
+  .papel p span { display: block; animation: surgir .9s both; animation-delay: calc(var(--n) * .7s + .4s); }
+  @keyframes surgir { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+  .completa p { font-size: 1.15rem; }
+  .completa span { animation: none !important; }
+  button { font: 700 1.1rem 'Cormorant Garamond', serif; color: #fff; background: #a30f2e; border: 0;
+           border-radius: 30px; padding: 12px 26px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div id="cielo" class="capa">
+  <div id="alba" class="capa"></div>
+  <div id="luna"></div>
+  <svg id="pasto" viewBox="0 0 400 100" preserveAspectRatio="none">
+    <path d="M0 45Q100 5 200 40T400 30V100H0Z" fill="#14301f"/>
+    <path d="M0 70Q110 40 220 68T400 60V100H0Z" fill="#0a1d13"/>
+  </svg>
+</div>
+<div id="jardin"></div>
+<div id="sombra" class="capa"></div>
+<div id="anillo"></div>
+
+<header>
+  <h1>Buenos días, amor</h1>
+  <div id="puntos">♡♡♡♡♡</div>
+</header>
+<p id="aviso">Alumbra con tu dedo y busca los 5 lirios 🌹</p>
+
+<div class="modal" id="modal">
+  <div class="papel" id="papel">
+    <h2 id="titulo"></h2>
+    <div id="texto"></div>
+    <button id="seguir"></button>
+  </div>
+</div>
+
+<script>
+  // Cambia aquí el poema
+  const poema = [
+    ['Al despertar', ['Hoy desperté pensando en ti,', 'como quien abre una ventana', 'y encuentra toda la mañana', 'esperándolo allí.']],
+    ['Otra vez', ['No sé decirlo con medida:', 'te amo mucho, te amo bien,', 'y agradezco que, otra vez,', 'me dejes entrar en tu vida.']],
+    ['Contigo', ['Si estoy contigo, lo demás', 'puede esperar tras la puerta:', 'mi alegría más cierta', 'es el lugar donde tú estás.']],
+    ['Cada día', ['Te llevo en cada pensamiento,', 'en lo grande y lo pequeño;', 'eres parte de mi sueño', 'y de cada buen momento.']],
+    ['Mi deseo', ['Que no se acabe, pido yo,', 'esto tan nuestro y sencillo:', 'quiero cuidarlo como al lirio', 'que hoy para ti floreció.']]
+  ];
+  const lugares = [[24, 30], [72, 40], [28, 52], [70, 66], [34, 78]];   // % de la pantalla
+
+  const $ = id => document.getElementById(id);
+  const estrofa = lineas => `<p>${lineas.map((l, i) => `<span style="--n:${i}">${l}</span>`).join('')}</p>`;
+
+  for (let i = 0; i < 90; i++) {
+    const e = document.createElement('i');
+    e.className = 'estrella';
+    const t = Math.random() * 2.5 + 1;
+    e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 75}%;width:${t}px;height:${t}px;animation-delay:-${Math.random() * 6}s`;
+    $('cielo').appendChild(e);
+  }
+
+  const flor = `<svg viewBox="-60 -60 120 120">
+    <path d="M0 8Q-6 35 2 62" stroke="#3f8f55" stroke-width="4" fill="none"/>
+    <path d="M0 40Q-28 38 -34 18Q-8 18 0 40Z" fill="#3f8f55"/>
+    ${[0, 60, 120, 180, 240, 300].map((g, i) => `<g class="petalo" style="--g:${g}deg">
+      <path d="M0 0C-22 -16 -20 -40 0 -56C20 -40 22 -16 0 0Z" fill="${i % 2 ? '#d41c45' : '#9d0e2d'}"/>
+      <path d="M0 -4L0 -42M0 -10Q-10 -24 -7 -36M0 -10Q10 -24 7 -36" stroke="#ff8ea6" stroke-width=".8" fill="none"/>
+    </g>`).join('')}
+    ${[20, 110, 200, 290, 340].map(g => `<path transform="rotate(${g})" d="M0 0Q5 -14 1 -24" stroke="#ffd166" fill="none"/>
+      <circle transform="rotate(${g})" cx="1" cy="-25" r="2.4" fill="#ffd166"/>`).join('')}
+  </svg>`;
+
+  const capullos = poema.map((parte, i) => {
+    const c = document.createElement('div');
+    c.className = 'capa capullo';
+    c.style.cssText = `inset:auto;position:fixed;left:${lugares[i][0]}%;top:${lugares[i][1]}%`;
+    c.innerHTML = flor;
+    c.parte = parte;
+    $('jardin').appendChild(c);
+    return c;
+  });
+
+  let hallados = 0, mirando = null, inicio = 0, ultimo = performance.now(), terminado = false;
+
+  function alumbrar(e) {
+    $('sombra').style.setProperty('--x', e.clientX + 'px');
+    $('sombra').style.setProperty('--y', e.clientY + 'px');
+    if ($('modal').classList.contains('visible') || terminado) return;
+    const c = capullos.find(c => {
+      if (c.classList.contains('abierto')) return false;
+      const r = c.getBoundingClientRect();
+      return Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) < 52;
+    });
+    $('anillo').style.left = e.clientX + 'px';
+    $('anillo').style.top = e.clientY + 'px';
+    if (c === mirando) return;
+    mirando = c;
+    inicio = performance.now();
+  }
+
+  function abrir(c) {
+    mirando = null;
+    c.classList.remove('pista');
+    c.classList.add('abierto');
+    navigator.vibrate?.([30, 40, 30]);
+    hallados++;
+    $('puntos').textContent = '♥'.repeat(hallados) + '♡'.repeat(5 - hallados);
+    $('aviso').textContent = `Lirios encontrados: ${hallados} de 5`;
+    $('titulo').textContent = c.parte[0];
+    $('texto').innerHTML = estrofa(c.parte[1]);
+    $('seguir').textContent = hallados < 5 ? 'Seguir buscando 🔦' : 'Leer mi carta 💌';
+    setTimeout(() => $('modal').classList.add('visible'), 1100);
+  }
+
+  $('seguir').addEventListener('click', () => {
+    if (terminado) return location.reload();
+    $('modal').classList.remove('visible');
+    ultimo = performance.now();
+    if (hallados < 5) return;
+    terminado = true;
+    document.body.classList.add('alba');
+    $('aviso').textContent = 'Un jardín entero para ti 🌹';
+    setTimeout(() => {
+      $('papel').classList.add('completa');
+      $('titulo').textContent = 'Para ti, mi amor';
+      $('texto').innerHTML = poema.map(p => estrofa(p[1])).join('') + '<p><em>Con todo mi amor, B.</em></p>';
+      $('seguir').textContent = 'Volver a empezar ↻';
+      $('modal').classList.add('visible');
+      $('papel').scrollTop = 0;
+    }, 2800);
+  });
+
+  function revisar(ahora) {
+    const avance = mirando ? Math.min((ahora - inicio) / 800, 1) : 0;
+    $('anillo').style.opacity = mirando ? 1 : 0;
+    $('anillo').style.setProperty('--p', avance * 360 + 'deg');
+    if (avance === 1) abrir(mirando);
+    // Pista: después de 6 segundos, brilla el siguiente lirio
+    if (!terminado && ahora - ultimo > 6000 && !$('modal').classList.contains('visible'))
+      capullos.find(c => !c.classList.contains('abierto'))?.classList.add('pista');
+    requestAnimationFrame(revisar);
+  }
+  requestAnimationFrame(revisar);
+
+  addEventListener('pointerdown', alumbrar);
+  addEventListener('pointermove', alumbrar);
+</script>
+</body>
+</html>
